@@ -76,6 +76,11 @@ test("format(\",d\") can group thousands", () => {
   assert.strictEqual(f(1.3e107), "130,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000");
 });
 
+test("zero-filled grouping never discards significant digits to fit the width", () => {
+  assert.strictEqual(format("09,d")(12345678), "12,345,678");
+  assert.strictEqual(format("017,d")(1234567890123456), "1,234,567,890,123,456");
+});
+
 test("format(\"0,d\") can group thousands and zero fill", () => {
   assert.strictEqual(format("01,d")(0), "0");
   assert.strictEqual(format("01,d")(0), "0");
