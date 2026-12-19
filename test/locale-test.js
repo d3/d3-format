@@ -25,6 +25,11 @@ test("formatLocale({grouping: undefined}) does not perform any grouping", () => 
   assert.strictEqual(formatLocale({decimal: "."}).format("012,.2f")(2), "000000002.00");
 });
 
+test("zero-filled grouping preserves the integer part before a decimal suffix", () => {
+  const f = formatLocale({decimal: ",", grouping: [3, 2], thousands: "."}).format("012,.2f");
+  assert.strictEqual(f(12345678.25), "123.45.678,25");
+});
+
 test("formatLocale({grouping: [sizes…]}) observes the specified group sizes", () => {
   assert.strictEqual(formatLocale({decimal: ".", grouping: [3], thousands: ","}).format("012,.2f")(2), "0,000,002.00");
   assert.strictEqual(formatLocale({decimal: ".", grouping: [2], thousands: ","}).format("012,.2f")(2), "0,00,00,02.00");

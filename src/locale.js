@@ -111,7 +111,7 @@ export default function(locale) {
           padding = length < width ? new Array(width - length + 1).join(fill) : "";
 
       // If the fill character is "0", grouping is applied after padding.
-      if (comma && zero) value = group(padding + value, padding.length ? width - valueSuffix.length : Infinity), padding = "";
+      if (comma && zero) value = group(padding + value, padding.length ? width - valueSuffix.length : Infinity, padding.length), padding = "";
 
       // Reconstruct the final output based on the desired alignment.
       switch (align) {
