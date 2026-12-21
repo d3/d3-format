@@ -1,0 +1,20 @@
+{
+  "decimal": ".",
+  "thousands": ",",
+  "grouping": [3, 2],
+  "currency": ["৳", ""],
+  "numerals": ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"],
+  "percent": "%",
+  "minus": "−",
+  "nan": "NaN"
+}
+
+
+
+
+
+
+
+
+
+
