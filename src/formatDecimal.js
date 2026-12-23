@@ -5,7 +5,7 @@ export default function(x) {
 }
 
 // Computes the decimal coefficient and exponent of the specified number x with
-// significant digits p, where x is positive and p is in [1, 21] or undefined.
+// significant digits p, where x is positive and p is in [1, 101] or undefined.
 // For example, formatDecimalParts(1.23) returns ["123", 0].
 export function formatDecimalParts(x, p) {
   if (!isFinite(x) || x === 0) return null; // NaN, ±Infinity, ±0
