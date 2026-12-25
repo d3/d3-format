@@ -74,7 +74,8 @@ export default function(locale) {
         value = +value;
 
         // Determine the sign. -0 is not less than 0, but 1 / -0 is!
-        var valueNegative = value < 0 || 1 / value < 0;
+        var valueNegative = value < 0 || 1 / value < 0,
+            nonFiniteLabel = comma && !maybeSuffix && !isFinite(value);
 
         // Perform the initial formatting.
         value = isNaN(value) ? nan : formatType(Math.abs(value), precision);
@@ -91,7 +92,11 @@ export default function(locale) {
 
         // Break the formatted value into the integer “value” part that can be
         // grouped, and fractional or exponential “suffix” part that is not.
-        if (maybeSuffix) {
+        if (nonFiniteLabel) {
+          // Non-decimal formats have no digits to group for NaN or infinity.
+          valueSuffix = value + valueSuffix;
+          value = "";
+        } else if (maybeSuffix) {
           i = -1, n = value.length;
           while (++i < n) {
             if (c = value.charCodeAt(i), 48 > c || c > 57) {
