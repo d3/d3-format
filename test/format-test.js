@@ -1,5 +1,5 @@
 import {assert, test} from "vitest";
-import {format} from "d3-format";
+import {format, formatLocale} from "d3-format";
 
 test("format(specifier)(number) returns a string", () => {
   assert.strictEqual(typeof format("d")(0), "string");
@@ -33,4 +33,14 @@ test("format(\"n\") is equivalent to format(\",g\")", () => {
 test("format(\"012\") is equivalent to format(\"0=12\")", () => {
   assert.strictEqual(format("012")(123.456), "00000123.456");
   assert.strictEqual(format("0=12")(123.456), "00000123.456");
+});
+
+test("grouping leaves non-finite labels intact in binary, octal and hexadecimal", () => {
+  const locale = formatLocale({nan: "Missing", grouping: [3], thousands: ","});
+  for (const type of ["b", "o", "x", "X"]) {
+    assert.strictEqual(format("," + type)(Infinity), format(type)(Infinity));
+    assert.strictEqual(format("," + type)(-Infinity), format(type)(-Infinity));
+    assert.strictEqual(locale.format("," + type)(NaN), "Missing");
+    assert.strictEqual(locale.format("09," + type)(NaN), "00Missing");
+  }
 });
