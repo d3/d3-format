@@ -25,6 +25,12 @@ test("formatLocale({grouping: undefined}) does not perform any grouping", () => 
   assert.strictEqual(formatLocale({decimal: "."}).format("012,.2f")(2), "000000002.00");
 });
 
+test("formatLocale({grouping: []}) leaves digits ungrouped", () => {
+  const {format} = formatLocale({grouping: [], thousands: ","});
+  assert.strictEqual(format(",d")(12345), "12345");
+  assert.strictEqual(format("08,.2f")(12.5), "00012.50");
+});
+
 test("formatLocale({grouping: [sizes…]}) observes the specified group sizes", () => {
   assert.strictEqual(formatLocale({decimal: ".", grouping: [3], thousands: ","}).format("012,.2f")(2), "0,000,002.00");
   assert.strictEqual(formatLocale({decimal: ".", grouping: [2], thousands: ","}).format("012,.2f")(2), "0,00,00,02.00");
