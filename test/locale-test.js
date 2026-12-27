@@ -79,6 +79,13 @@ test("formatLocale({nan: nan}) observes the specified not-a-number representatio
   assert.strictEqual(formatLocale({}).format(" 6.2f")(undefined), "   NaN");
 });
 
+test("formatLocale preserves punctuation in the NaN label when trimming", () => {
+  const {format} = formatLocale({nan: "N.A."});
+  assert.strictEqual(format("")(NaN), "N.A.");
+  assert.strictEqual(format(".2~f")(undefined), "N.A.");
+  assert.strictEqual(format(".2~f")(1.2), "1.2");
+});
+
 test("locale data is valid", async () => {
   for (const file of readdirSync("locale")) {
     if (!/\.json$/i.test(file)) continue;

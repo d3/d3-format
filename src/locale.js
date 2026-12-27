@@ -77,10 +77,11 @@ export default function(locale) {
         var valueNegative = value < 0 || 1 / value < 0;
 
         // Perform the initial formatting.
-        value = isNaN(value) ? nan : formatType(Math.abs(value), precision);
-
-        // Trim insignificant zeros.
-        if (trim) value = formatTrim(value);
+        if (isNaN(value)) value = nan;
+        else {
+          value = formatType(Math.abs(value), precision);
+          if (trim) value = formatTrim(value);
+        }
 
         // If a negative value rounds to zero after formatting, and no explicit positive sign is requested, hide the sign.
         if (valueNegative && +value === 0 && sign !== "+") valueNegative = false;
