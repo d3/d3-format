@@ -1,5 +1,5 @@
 import {assert, test} from "vitest";
-import {format, formatPrefix} from "d3-format";
+import {format, formatLocale, formatPrefix} from "d3-format";
 
 test("formatPrefix(\",.0s\", value)(number) formats with the SI prefix appropriate to the specified value", () => {
   assert.strictEqual(formatPrefix(",.0s", 1e-6)(.00042), "420µ");
@@ -36,4 +36,12 @@ test("formatPrefix(\" $12,.1s\", value)(number) matches format(\" $12,.2s\")(num
 test("formatPrefix(\"($~s\", value)(number) formats with the SI prefix inside parentheses", () => {
   assert.strictEqual(formatPrefix("($~s", 1e3)(1e3), "$1k");
   assert.strictEqual(formatPrefix("($~s", 1e3)(-1e3), "($1k)");
+});
+
+test("formatPrefix places the SI prefix before the locale currency suffix", () => {
+  const locale = formatLocale({decimal: ",", currency: ["", " €"]});
+  const fixed = locale.formatPrefix("($.1", 1e3);
+  assert.strictEqual(fixed(1200), "1,2k €");
+  assert.strictEqual(fixed(-1200), "(1,2k €)");
+  assert.strictEqual(fixed(1200), locale.format("$.2s")(1200));
 });
